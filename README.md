@@ -1,8 +1,12 @@
 # Link Analizi Simülatörü: PageRank ve HITS
 
-**Ders:** Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği
-**Proje:** 4.3 Web Arama ve Bağlantı Analizi (PageRank & HITS Algoritmaları)
-**Hazırlayan:** Ceren Nilsu Sevdi (23YÖBİ1048)
+**Ders:** Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği  
+**Proje:** 4.3 Web Arama ve Bağlantı Analizi (PageRank & HITS Algoritmaları)  
+**GitHub deposu:** https://github.com/CerenNilsu/PageRank-HITS-Projesi
+
+| Öğrenci Numarası | Ad ve Soyad | Görev |
+|---|---|---|
+| 23YÖBİ1048 | Ceren Nilsu Sevdi | Ekip lideri; tüm modüller (bireysel proje) |
 
 Web sayfalarının popülerlik (PageRank), merkez (hub) ve otorite (authority) değerlerini
 hesaplayan algoritmaların NumPy ile sıfırdan yazılmış uygulaması. Deney betiği ve
