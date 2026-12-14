@@ -21,7 +21,7 @@ Streamlit tabanlı etkileşimli bir demo içerir.
 ### 1. Depoyu klonlayın
 
 ```bash
-git clone <REPO_URL>
+git clone https://github.com/CerenNilsu/PageRank-HITS-Projesi.git
 cd PageRank-HITS-Projesi
 ```
 
