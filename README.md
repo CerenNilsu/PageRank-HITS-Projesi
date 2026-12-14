@@ -8,7 +8,26 @@ Web sayfalarının popülerlik (PageRank), merkez (hub) ve otorite (authority) d
 hesaplayan algoritmaların NumPy ile sıfırdan yazılmış uygulaması. Deney betiği ve
 Streamlit tabanlı etkileşimli bir demo içerir.
 
-## Kurulum
+## Gereksinimler
+
+- **Python 3.10 veya üstü** (3.10 ve 3.14 ile test edilmiştir)
+- Git
+- Harici sistem kütüphanesi, veri indirme, API anahtarı veya ortam değişkeni **gerekmez**.
+  Tüm graflar kod içinde sabit tohumla (seed) üretilir; `.env` dosyası kullanılmaz.
+- Python bağımlılıkları `requirements.txt` içindedir: numpy, matplotlib, pandas, streamlit, pytest.
+
+## Kurulum ve çalıştırma (sıfırdan)
+
+### 1. Depoyu klonlayın
+
+```bash
+git clone <REPO_URL>
+cd PageRank-HITS-Projesi
+```
+
+### 2. Sanal ortam oluşturup bağımlılıkları kurun
+
+macOS / Linux:
 
 ```bash
 python3 -m venv .venv
@@ -16,13 +35,50 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-## Çalıştırma
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+### 3. Ana programı çalıştırın (deneyler)
+
+```bash
+python experiments.py
+```
+
+Altı deneyin tamamını çalıştırır; ilk çalıştırmada matplotlib yazı tipi önbelleğini
+kurduğu için yaklaşık 30 saniye, sonrakilerde birkaç saniye sürer. Grafikleri (`.png`) ve
+sonuç tablolarını (`sonuclar.md`) `results/` klasörüne yazar. Çıktılar depoda da hazır
+bulunur; komut onları aynı değerlerle yeniden üretir (yalnızca milisaniye cinsinden
+süreler makineye göre değişir).
+
+### 4. Demo arayüzünü açın
+
+```bash
+python -m streamlit run app.py
+```
+
+Tarayıcıda `http://localhost:8501` adresinde açılır. Hazır graflardan birini seçebilir veya
+kendi kenar listenizi yazabilirsiniz (ör. `A -> B`). Kapatmak için terminalde `Ctrl+C`.
+
+### 5. Testleri çalıştırın (isteğe bağlı)
+
+```bash
+python -m pytest
+```
+
+32 birim testi çalışır; PageRank ve HITS sonuçları özvektör çözümüyle karşılaştırılır.
+
+### Komut özeti
 
 | Komut | Ne yapar |
 |---|---|
-| `python experiments.py` | Tüm deneyleri çalıştırır, grafikleri ve `results/sonuclar.md` dosyasını üretir |
-| `streamlit run app.py` | Etkileşimli demo arayüzünü açar |
-| `python -m pytest` | 32 birim testini çalıştırır |
+| `python experiments.py` | Ana program: tüm deneyleri çalıştırır, `results/` klasörünü üretir |
+| `python -m streamlit run app.py` | Etkileşimli demo arayüzünü açar |
+| `python -m pytest` | Birim testlerini çalıştırır |
 
 ## Proje yapısı
 
@@ -36,7 +92,14 @@ experiments.py  Deney betiği (results/ klasörüne yazar)
 app.py          Streamlit demo arayüzü
 tests/          pytest birim testleri
 results/        Üretilen grafikler ve sonuç tabloları
+rapor/          Teknik proje raporu (Word ve PDF)
+requirements.txt  Python bağımlılıkları
 ```
+
+## Teknik rapor
+
+[rapor/Teknik_Rapor_PageRank_HITS.pdf](rapor/Teknik_Rapor_PageRank_HITS.pdf)
+(Word sürümü: [rapor/Teknik_Rapor_PageRank_HITS.docx](rapor/Teknik_Rapor_PageRank_HITS.docx))
 
 ## Modüller ve kodlama görevleri
 

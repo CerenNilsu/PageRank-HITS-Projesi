@@ -1,6 +1,18 @@
+# Sanal ortamlar
 .venv/
+venv/
+env/
+
+# Python önbellekleri
 __pycache__/
 *.pyc
 .pytest_cache/
+
+# Gizli bilgiler
+.env
+
+# Sistem ve editör dosyaları
 .DS_Store
+.vscode/
+.idea/
 .claude/
