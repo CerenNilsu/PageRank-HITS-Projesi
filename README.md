@@ -9,72 +9,92 @@
 | 23YÖBİ1048 | Ceren Nilsu Sevdi | Ekip lideri; tüm modüller (bireysel proje) |
 
 Web sayfalarının popülerlik (PageRank), merkez (hub) ve otorite (authority) değerlerini
-hesaplayan algoritmaların NumPy ile sıfırdan yazılmış uygulaması. Deney betiği ve
-Streamlit tabanlı etkileşimli bir demo içerir.
+hesaplayan algoritmaların NumPy ile sıfırdan yazılmış uygulamasıdır. Dead end ve spider trap
+sorunlarının PageRank'i nasıl bozduğunu ve teleportation ile nasıl çözüldüğünü, sönümleme
+faktörü α'nın yakınsama hızına etkisini deneylerle gösterir; Streamlit tabanlı etkileşimli
+bir demo arayüzü içerir.
 
-## Gereksinimler
+## Ön Koşullar
 
-- **Python 3.10 veya üstü** (3.10 ve 3.14 ile test edilmiştir)
-- Git
-- Harici sistem kütüphanesi, veri indirme, API anahtarı veya ortam değişkeni **gerekmez**.
-  Tüm graflar kod içinde sabit tohumla (seed) üretilir; `.env` dosyası kullanılmaz.
-- Python bağımlılıkları `requirements.txt` içindedir: numpy, matplotlib, pandas, streamlit, pytest.
+- **Python:** `3.10` veya üzeri (3.10 ve 3.14 ile test edilmiştir)
+- **Git:** Depoyu klonlamak için kurulu olmalıdır
+- **Ek Sistem Bağımlılıkları (Varsa):** Yok
 
-## Kurulum ve çalıştırma (sıfırdan)
+## Kurulum
 
-### 1. Depoyu klonlayın
+1. Depoyu klonlayın ve proje dizinine girin:
+   ```bash
+   git clone https://github.com/CerenNilsu/PageRank-HITS-Projesi.git
+   cd PageRank-HITS-Projesi
+   ```
 
-```bash
-git clone https://github.com/CerenNilsu/PageRank-HITS-Projesi.git
-cd PageRank-HITS-Projesi
-```
+2. Sanal ortam oluşturun ve aktifleştirin:
+   ```bash
+   python -m venv .venv
+   ```
+   (macOS'ta `python` komutu yoksa `python3 -m venv .venv` kullanın.)
 
-### 2. Sanal ortam oluşturup bağımlılıkları kurun
+   - **Linux / macOS:**
+     ```bash
+     source .venv/bin/activate
+     ```
+   - **Windows (PowerShell):**
+     ```bash
+     .venv\Scripts\Activate.ps1
+     ```
 
-macOS / Linux:
+3. Gerekli Python paketlerini yükleyin:
+   ```bash
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
+4. Ortam değişkenlerini ayarlayın (gerekiyorsa):
 
-Windows (PowerShell):
+   **Gerekmez.** Proje API anahtarı, şifre veya ortam değişkeni kullanmaz; bu nedenle
+   `.env` / `.env.example` dosyası yoktur.
 
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
+## Veri ve Model Hazırlığı (Varsa)
 
-### 3. Ana programı çalıştırın (deneyler)
+**Gerekmez.** Dışarıdan veri seti veya model indirilmez. Deneylerde kullanılan tüm web
+grafları kod içinde (`linkanaliz/graph.py`) sabit tohumla (seed) üretilir, bu yüzden her
+çalıştırmada aynı sonuçlar elde edilir.
+
+## Çalıştırma
+
+Ana betiği başlatmak için (tüm deneyleri çalıştırır):
 
 ```bash
 python experiments.py
 ```
 
-Altı deneyin tamamını çalıştırır; ilk çalıştırmada matplotlib yazı tipi önbelleğini
-kurduğu için yaklaşık 30 saniye, sonrakilerde birkaç saniye sürer. Grafikleri (`.png`) ve
-sonuç tablolarını (`sonuclar.md`) `results/` klasörüne yazar. Çıktılar depoda da hazır
-bulunur; komut onları aynı değerlerle yeniden üretir (yalnızca milisaniye cinsinden
-süreler makineye göre değişir).
+Beklenen çıktı:
+- Konsolda her deney için `Deney 1: ...`, `kaydedildi: results/...png` satırları ve en sonda
+  `Rapor yazıldı: results/sonuclar.md` mesajı.
+- `results/` klasöründe 9 grafik (`.png`) ve tüm sonuç tablolarını içeren `sonuclar.md`.
+  Çıktılar depoda da hazır bulunur; komut onları aynı değerlerle yeniden üretir (yalnızca
+  milisaniye cinsinden süreler makineye göre değişir).
+- İlk çalıştırmada matplotlib yazı tipi önbelleğini kurduğu için yaklaşık 30 saniye,
+  sonrakilerde birkaç saniye sürer.
 
-### 4. Demo arayüzünü açın
+### Demo arayüzü
 
 ```bash
 python -m streamlit run app.py
 ```
 
-Tarayıcıda `http://localhost:8501` adresinde açılır. Hazır graflardan birini seçebilir veya
-kendi kenar listenizi yazabilirsiniz (ör. `A -> B`). Kapatmak için terminalde `Ctrl+C`.
+Beklenen çıktı: tarayıcıda `http://localhost:8501` adresinde "Link Analizi Simülatörü"
+sayfası açılır. Hazır graflardan birini seçebilir veya kendi kenar listenizi yazabilirsiniz
+(ör. `A -> B`); PageRank, α karşılaştırması ve HITS sekmeleri bulunur. Kapatmak için
+terminalde `Ctrl+C`.
 
-### 5. Testleri çalıştırın (isteğe bağlı)
+### Testler
 
 ```bash
 python -m pytest
 ```
 
-32 birim testi çalışır; PageRank ve HITS sonuçları özvektör çözümüyle karşılaştırılır.
+Beklenen çıktı: `32 passed`. PageRank ve HITS sonuçları özvektör çözümüyle karşılaştırılır.
 
 ### Komut özeti
 
@@ -84,21 +104,30 @@ python -m pytest
 | `python -m streamlit run app.py` | Etkileşimli demo arayüzünü açar |
 | `python -m pytest` | Birim testlerini çalıştırır |
 
-## Proje yapısı
+## Proje Yapısı
 
+```text
+PageRank-HITS-Projesi/
+├── README.md
+├── requirements.txt          Python bağımlılıkları
+├── pyproject.toml            pytest ayarları
+├── .gitignore
+├── experiments.py            Ana betik: tüm deneyleri çalıştırır
+├── app.py                    Streamlit demo arayüzü
+├── linkanaliz/               Algoritma paketi
+│   ├── __init__.py
+│   ├── graph.py              WebGraph veri yapısı, dead end / spider trap tespiti, graf üreticileri
+│   ├── pagerank.py           Geçiş ve Google matrisi, Power Iteration ile PageRank
+│   ├── hits.py               HITS hub/authority güncellemeleri (birim L2 normu)
+│   └── viz.py                Graf çizimi ve grafik fonksiyonları
+├── tests/
+│   └── test_linkanaliz.py    32 birim testi
+├── results/                  Deney çıktıları: 9 grafik (.png) ve sonuclar.md
+└── rapor/                    Teknik proje raporu (PDF ve Word)
 ```
-linkanaliz/
-  graph.py      WebGraph veri yapısı, dead end / spider trap tespiti, örnek ve rastgele graflar
-  pagerank.py   Geçiş matrisi, Google matrisi, Power Iteration ile PageRank, özvektör doğrulaması
-  hits.py       HITS hub/authority güncellemeleri (birim L2 normu), özvektör doğrulaması
-  viz.py        Graf çizimi, skor çubukları, yakınsama ve iterasyon grafikleri
-experiments.py  Deney betiği (results/ klasörüne yazar)
-app.py          Streamlit demo arayüzü
-tests/          pytest birim testleri
-results/        Üretilen grafikler ve sonuç tabloları
-rapor/          Teknik proje raporu (Word ve PDF)
-requirements.txt  Python bağımlılıkları
-```
+
+Projede `.env.example`, `data/` ve `models/` yoktur: ortam değişkeni, harici veri seti veya
+model dosyası kullanılmaz.
 
 ## Teknik rapor
 
